@@ -74,9 +74,16 @@ try {
         $newIndex = Get-ChildItem -LiteralPath $extractPath -Filter 'index.html' -File -Recurse | Select-Object -First 1
         if (-not $newIndex) { throw 'O pacote publicado nao contem index.html. Nenhum arquivo foi substituido.' }
         $source = $newIndex.Directory.FullName
-        foreach ($required in @('game.js','styles.css','server.ps1','INICIAR_ARENA_ZERO.bat','version.json')) {
-            if (-not (Test-Path -LiteralPath (Join-Path $source $required))) {
-                throw "O pacote do GitHub esta incompleto: falta $required. Nenhum arquivo foi substituido."
+        $required = @(
+            'index.html','game.js','styles.css','styles.bundle.gz.b64',
+            'server.ps1','INICIAR_ARENA_ZERO.bat','ATUALIZAR_ARENA_ZERO.bat','version.json',
+            'game.bundle.gz.b64.part0a','game.bundle.gz.b64.part0b',
+            'game.bundle.gz.b64.part0c','game.bundle.gz.b64.part0d',
+            'game.bundle.gz.b64.part1','game.bundle.gz.b64.part2','game.bundle.gz.b64.part3'
+        )
+        foreach ($file in $required) {
+            if (-not (Test-Path -LiteralPath (Join-Path $source $file))) {
+                throw "O pacote do GitHub esta incompleto: falta $file. Nenhum arquivo foi substituido."
             }
         }
         $downloaded = Get-Content -LiteralPath (Join-Path $source 'version.json') -Raw | ConvertFrom-Json
