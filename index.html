@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#101b22" />
+  <title>ARENA ZERO — Wildwood Test Build</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="module">
+    (async()=>{try{const r=await fetch('./styles.bundle.gz.b64',{cache:'no-store'});if(!r.ok)throw new Error('CSS '+r.status);const b=atob((await r.text()).trim());const bytes=Uint8Array.from(b,c=>c.charCodeAt(0));const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));const css=await new Response(stream).text();const style=document.createElement('style');style.textContent=css;document.head.append(style)}catch(e){console.error('Falha ao carregar estilos do ARENA ZERO',e)}})();
+  </script>
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <main id="game-shell">
+    <div id="game-world" aria-label="Arena 3D do jogo Arena Zero"></div>
+    <header class="top-hud">
+      <section class="brand-block panel-glass"><div class="brand-mark">AZ</div><div><div class="brand-name">ARENA <b>ZERO</b></div><div class="brand-sub">WILDWOOD · TEST BUILD V0.2.3</div></div></section>
+      <section class="wave-block panel-glass"><span class="eyebrow">ONDA ATUAL</span><strong id="wave-value">01</strong><span class="wave-progress"><i id="wave-progress-fill"></i></span><small id="enemies-left">7 inimigos restantes</small></section>
+      <section class="stats-block panel-glass"><div><span class="eyebrow">ABATES</span><b id="kill-value">0</b></div><div><span class="eyebrow">MOEDAS</span><b id="coin-value">0</b></div><div><span class="eyebrow">CUBOS</span><b id="cube-value">0</b></div><div><span class="eyebrow">ALIADOS</span><b id="ally-count">2/2</b></div></section>
+      <button id="pause-button" class="icon-button panel-glass" title="Pausar (Esc)"><span>Ⅱ</span></button>
+    </header>
+    <aside class="left-hud panel-glass">
+      <div class="hero-line"><div class="hero-avatar" id="hero-avatar">R</div><div><b id="hero-name">RISCO</b><small id="hero-role">COMBATENTE</small></div></div>
+      <div class="health-caption"><span>VIDA</span><b id="health-text">1180 / 1180</b></div><div class="health-track"><i id="health-fill"></i></div>
+      <div class="weapon-row"><span class="weapon-icon">✦</span><div><b id="weapon-name">PISTOLA ÍGNEA</b><small id="damage-text">105 DANO · 0,48s</small></div></div>
+      <div class="combat-divider"></div>
+      <div class="skill-row"><div class="skill-key" id="skill-key">ESPAÇO</div><div><b id="skill-name">DADO DE FOGO</b><small id="skill-cooldown">PRONTA</small></div><div class="skill-ready" id="skill-ready">●</div></div>
+      <div class="skill-row"><div class="skill-key">SHIFT</div><div><b>ESQUIVA</b><small id="dodge-cooldown">PRONTA</small></div><div class="skill-ready" id="dodge-ready">●</div></div>
+    </aside>
+    <div id="status-toast" class="status-toast"></div><div id="crosshair" class="crosshair"><i></i><b></b></div><div id="world-bars" aria-hidden="true"></div>
+    <footer class="bottom-hud">
+      <div class="controls-hint panel-glass"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>MOVER</span><em></em><kbd>CLIQUE</kbd><span>ATIRAR</span><em></em><kbd>SHIFT</kbd><span>ESQUIVAR</span><em></em><kbd>ESPAÇO</kbd><span>SUPER</span></div>
+      <div class="hero-switch panel-glass"><span>HERÓI</span><button class="hero-tab active" data-hero="Risco">1 RISCO</button><button class="hero-tab" data-hero="Eclipse">2 ECLIPSE</button></div>
+    </footer>
+    <section id="start-screen" class="screen-overlay">
+      <div class="start-card panel-glass">
+        <div class="pretitle"><span></span> UMA NOVA ARENA ESTÁ À SUA ESPERA <span></span></div><h1>ARENA <i>ZERO</i></h1><p class="start-subtitle">SOBREVIVA. EVOLUA. DOMINE A ARENA.</p><div class="start-divider"></div><div class="select-label">ESCOLHA SEU COMBATENTE</div>
+        <div class="character-select">
+          <button class="character-card selected" data-select="Risco"><div class="character-art risco-art"><canvas id="preview-risco" aria-label="Prévia 3D do Risco"></canvas><span class="preview-name">RISCO</span></div><div class="character-info"><b>RISCO</b><small>COMBATENTE · DANO ALTO</small><span>1.180 HP <i>·</i> 105 DANO</span></div><div class="select-check">✓</div></button>
+          <button class="character-card" data-select="Eclipse"><div class="character-art eclipse-art"><canvas id="preview-eclipse" aria-label="Prévia 3D do Eclipse"></canvas><span class="preview-name">ECLIPSE</span></div><div class="character-info"><b>ECLIPSE</b><small>ASSASSINO · CINCO ADAGAS</small><span>1.000 HP <i>·</i> 60 DANO</span></div><div class="select-check">✓</div></button>
+        </div>
+        <div class="profile-strip" id="profile-strip"><div><b id="profile-best">0</b><small>MELHOR ONDA</small></div><div><b id="profile-matches">0</b><small>PARTIDAS</small></div><div><b id="profile-kills">0</b><small>ABATES</small></div><div><b id="profile-coins">0</b><small>MOEDAS</small></div></div>
+        <button id="continue-button" class="secondary-button hidden">CONTINUAR PARTIDA SALVA <span>↗</span></button><button id="start-button" class="primary-button">COMEÇAR PARTIDA <span>→</span></button>
+        <div class="start-footnote">WASD PARA MOVER <i>·</i> MOUSE PARA MIRAR <i>·</i> CLIQUE PARA ATACAR</div>
+      </div><div class="build-tag">PROTÓTIPO DE NAVEGADOR · NÃO É A BUILD FINAL DO GODOT</div>
+    </section>
+    <section id="pause-screen" class="screen-overlay hidden"><div class="modal-card panel-glass"><div class="modal-kicker">ARENA ZERO</div><h2>PARTIDA <i>PAUSADA</i></h2><p>Respire. A arena espera por você.</p><button id="resume-button" class="primary-button">CONTINUAR <span>→</span></button><button id="quit-button" class="secondary-button">VOLTAR AO MENU</button></div></section>
+    <section id="gameover-screen" class="screen-overlay hidden"><div class="modal-card panel-glass"><div class="modal-kicker">FIM DE PARTIDA</div><h2>VOCÊ <i>CAIU</i></h2><p id="gameover-copy">A arena foi mais forte desta vez.</p><div class="result-grid"><div><b id="result-wave">1</b><small>ONDAS</small></div><div><b id="result-kills">0</b><small>ABATES</small></div><div><b id="result-coins">0</b><small>MOEDAS</small></div></div><button id="retry-button" class="primary-button">JOGAR NOVAMENTE <span>↻</span></button><button id="menu-button" class="secondary-button">VOLTAR AO MENU</button></div></section>
+    <div id="loading-screen" class="loading-screen"><div class="loading-logo">AZ</div><b>CARREGANDO A ARENA</b><div class="loading-track"><i></i></div><small>PREPARANDO O BOSQUE ESMERALDA</small></div>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
