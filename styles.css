@@ -1,0 +1,2 @@
+/* ARENA ZERO compressed stylesheet loader */
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101b22;color:#fff;font-family:Arial,sans-serif}#game-shell{width:100%;height:100%;position:relative}#game-world{position:absolute;inset:0}.loading-screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#101b22;color:#fff;z-index:9999}
